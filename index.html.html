@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aladdin Karpet - Katalog Karpet Masjid</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDark: '#064e3b',
+            emeraldDeep: '#04382a',
+            goldBrand: '#d4af37',
+            goldLight: '#e8c963',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f6f9f7;
+      color: #1f2937;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalFadeIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Header -->
+  <header class="bg-emeraldDark text-white shadow-md sticky top-0 z-30 border-b-4 border-goldBrand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/10 border border-goldBrand/70 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-goldLight" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.39 3.61 4.31-.2-.96 4.21L21 12l-3.26 2.38.96 4.21-4.31-.2L12 22l-2.39-3.61-4.31.2.96-4.21L3 12l3.26-2.38-.96-4.21 4.31.2L12 2zm0 5.5A4.5 4.5 0 1 0 12 16.5 4.5 4.5 0 0 0 12 7.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-serif font-bold tracking-wide leading-tight">
+              ALADDIN <span class="text-goldLight">KARPET</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100 font-medium">
+              Karpet Masjid Murah Langsung dari Gudangnya
+            </p>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80 lg:w-96">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+            <svg class="w-4 h-4 text-emeraldDark/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari seri atau varian warna..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white text-gray-800 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-goldBrand shadow-inner transition"
+            aria-label="Cari seri atau varian warna"
+          >
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-emeraldDark"
+            title="Hapus pencarian"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6">
+    <!-- Category Filter Pills & Counter -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+      <div class="flex flex-wrap items-center gap-2" id="filterButtons" role="group" aria-label="Filter kategori karpet">
+        <button type="button" data-category="Semua" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-emeraldDark text-white ring-2 ring-goldBrand shadow-sm">
+          Semua
+        </button>
+        <button type="button" data-category="Import" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 hover:bg-emerald-50 border border-gray-200">
+          Import
+        </button>
+        <button type="button" data-category="Semi Import" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 hover:bg-emerald-50 border border-gray-200">
+          Semi Import
+        </button>
+        <button type="button" data-category="Lokal" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 hover:bg-emerald-50 border border-gray-200">
+          Lokal
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-gray-600 font-medium">
+        Menampilkan <span id="resultCount" class="font-bold text-emeraldDark">15</span> dari <span id="totalCount" class="font-bold text-emeraldDark">15</span> seri
+      </p>
+    </section>
+
+    <!-- Responsive Product Grid: 2 cols mobile, 3 cols tablet/desktop, 4 cols xl -->
+    <section id="productGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+      <!-- Cards rendered by JavaScript -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-gray-200 shadow-sm mt-4">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-50 flex items-center justify-center text-emeraldDark">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-1">Seri atau varian tidak ditemukan</h3>
+      <p class="text-xs sm:text-sm text-gray-500 mb-4">Coba kata kunci lain atau pilih kategori <strong>Semua</strong>.</p>
+      <button type="button" id="resetFilterBtn" class="px-5 py-2 rounded-xl bg-emeraldDark hover:bg-emeraldDeep text-white text-sm font-semibold transition">
+        Tampilkan Semua
+      </button>
+    </div>
+  </main>
+
+  <!-- Lightweight Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden animate-modal max-h-[92vh] flex flex-col border border-goldBrand/50">
+      <!-- Modal Header -->
+      <div class="bg-emeraldDark text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-goldBrand">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h2 id="modalTitle" class="text-lg sm:text-xl font-serif font-bold">Nama Seri</h2>
+          <span id="modalCategoryBadge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-goldBrand text-emeraldDeep">
+            Kategori
+          </span>
+        </div>
+        <button type="button" id="closeModalBtn" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition" aria-label="Tutup popup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <!-- Full Uncropped Image -->
+        <div class="bg-gray-50 rounded-xl border border-gray-200 p-2 flex items-center justify-center">
+          <img
+            id="modalImage"
+            src=""
+            alt=""
+            class="w-full max-h-[55vh] object-contain rounded-lg"
+          >
+        </div>
+
+        <!-- Specs Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Kategori</p>
+            <p id="modalSpecCategory" class="text-xs sm:text-sm font-bold text-emeraldDark mt-0.5">-</p>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Ketebalan</p>
+            <p id="modalSpecThickness" class="text-xs sm:text-sm font-bold text-emeraldDark mt-0.5">-</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5 text-center">
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Jumlah Varian</p>
+            <p id="modalSpecCount" class="text-xs sm:text-sm font-bold text-emeraldDark mt-0.5">-</p>
+          </div>
+        </div>
+
+        <!-- Variants List -->
+        <div>
+          <h3 class="text-xs sm:text-sm font-bold text-gray-800 mb-2">Pilihan Varian:</h3>
+          <div id="modalVariants" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3 bg-gray-50 border-t border-gray-200 flex justify-end">
+        <button type="button" id="modalDoneBtn" class="px-5 py-2 rounded-xl bg-emeraldDark hover:bg-emeraldDeep text-white text-sm font-semibold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-emeraldDeep text-white mt-10 border-t-4 border-goldBrand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div>
+        <p class="font-serif font-bold text-base sm:text-lg tracking-wide">ALADDIN <span class="text-goldLight">KARPET</span></p>
+        <p class="text-xs text-emerald-200">Karpet Masjid Murah Langsung dari Gudangnya</p>
+      </div>
+      <p class="text-xs text-emerald-200/80">&copy; 2026 Aladdin Karpet</p>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      { name: 'Al Imam', category: 'Lokal', thickness: '14 mm', img: 'al imam.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik', 'Abstrak'] },
+      { name: 'Milenium', category: 'Import', thickness: '15 mm', img: 'milenium.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik'] },
+      { name: 'Al Shola', category: 'Lokal', thickness: '15 mm', img: 'al shola.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Bintik', 'Abstrak'] },
+      { name: 'Al Saray', category: 'Import', thickness: '18 mm', img: 'al saray.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik'] },
+      { name: 'Al Nima', category: 'Lokal', thickness: '15 mm', img: 'al nima.jpg.jpeg', variants: ['Hijau', 'Merah', 'Navy', 'Biru'] },
+      { name: 'Royal Raudah', category: 'Import', thickness: '18 mm', img: 'royalraudah.jpg.jpeg', variants: ['Hijau Bintik Bunga Tabur', 'Merah Bintik Bunga Tabur'] },
+      { name: 'Royal Padisah', category: 'Import', thickness: '23 mm', img: 'royalpadisah.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Hijau Bintang', 'Merah Bintik', 'Merah Polos', 'Merah Bintang', 'Biru Bintik', 'Biru Bintang'] },
+      { name: 'Masterpiece', category: 'Import', thickness: '22 mm', img: 'masterpiece.jpg.jpeg', variants: ['Hijau Polos', 'Merah Polos'] },
+      { name: 'Maulana', category: 'Semi Import', thickness: '12 mm', img: 'maulana.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik', 'Biru Bintik'] },
+      { name: 'Majesty', category: 'Lokal', thickness: '10 mm', img: 'majesty.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik'] },
+      { name: 'Aladdin Palace', category: 'Lokal', thickness: '5 mm', img: 'aladdin-palace.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik'] },
+      { name: 'Super', category: 'Semi Import', thickness: '14 mm', img: 'super.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik', 'Bunga Tabur'] },
+      { name: 'Grand Platinum', category: 'Semi Import', thickness: '13 mm', img: 'grand-platinum.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik', 'Biru Polos', 'Biru Bintik', 'Abstrak'] },
+      { name: 'Elmaz', category: 'Semi Import', thickness: '12 mm', img: 'elmaz.jpg.jpeg', variants: ['Merah Bintik'] },
+      { name: 'Al Namaz', category: 'Semi Import', thickness: '13 mm', img: 'al-namaz.jpg.jpeg', variants: ['Hijau Polos', 'Hijau Bintik', 'Merah Polos', 'Merah Bintik'] }
+    ];
+
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+
+    const productGrid = document.getElementById('productGrid');
+    const resultCount = document.getElementById('resultCount');
+    const totalCount = document.getElementById('totalCount');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+
+    const detailModal = document.getElementById('detailModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalDoneBtn = document.getElementById('modalDoneBtn');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategoryBadge = document.getElementById('modalCategoryBadge');
+    const modalImage = document.getElementById('modalImage');
+    const modalSpecCategory = document.getElementById('modalSpecCategory');
+    const modalSpecThickness = document.getElementById('modalSpecThickness');
+    const modalSpecCount = document.getElementById('modalSpecCount');
+    const modalVariants = document.getElementById('modalVariants');
+
+    function getFallbackUrl(name) {
+      return `https://placehold.co/600x600/064e3b/d4af37?text=${encodeURIComponent(name)}`;
+    }
+
+    function getBadgeClass(category) {
+      if (category === 'Import') return 'bg-goldBrand text-emeraldDeep';
+      if (category === 'Semi Import') return 'bg-emeraldDark text-white';
+      return 'bg-emerald-100 text-emeraldDark';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      totalCount.textContent = PRODUCTS.length;
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+        const matchText = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.variants.some(v => v.toLowerCase().includes(q));
+        return matchCat && matchText;
+      });
+
+      resultCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      productGrid.innerHTML = filtered.map(p => {
+        const originalIndex = PRODUCTS.indexOf(p);
+        const fallback = getFallbackUrl(p.name);
+
+        return `
+          <article
+            onclick="openModal(${originalIndex})"
+            class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 border border-gray-200/80 flex flex-col cursor-pointer group"
+          >
+            <!-- Full Catalog Image Frame (no cropping) -->
+            <div class="relative aspect-square bg-white p-1.5 sm:p-2 flex items-center justify-center border-b border-gray-100">
+              <img
+                src="${escapeHtml(p.img)}"
+                alt="${escapeHtml(p.name)}"
+                loading="lazy"
+                class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                onerror="this.onerror=null; this.src='${fallback}';"
+              >
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wide shadow-sm ${getBadgeClass(p.category)}">
+                ${escapeHtml(p.category)}
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-3 sm:p-4 flex flex-col flex-grow">
+              <h2 class="text-sm sm:text-base font-serif font-bold text-emeraldDark leading-snug line-clamp-1">
+                ${escapeHtml(p.name)}
+              </h2>
+              <div class="flex items-center justify-between text-[11px] sm:text-xs text-gray-500 font-medium mt-1 mb-3">
+                <span>Tebal ${escapeHtml(p.thickness)}</span>
+                <span>${p.variants.length} Varian</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openModal(${originalIndex});"
+                class="mt-auto w-full py-2 px-3 rounded-xl bg-emeraldDark hover:bg-emeraldDeep text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5"
+              >
+                <span>Lihat Detail</span>
+                <svg class="w-3.5 h-3.5 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(index) {
+      const p = PRODUCTS[index];
+      if (!p) return;
+
+      modalTitle.textContent = p.name;
+      modalCategoryBadge.textContent = p.category;
+      modalSpecCategory.textContent = p.category;
+      modalSpecThickness.textContent = p.thickness;
+      modalSpecCount.textContent = `${p.variants.length} Varian`;
+
+      modalImage.src = p.img;
+      modalImage.alt = p.name;
+      modalImage.onerror = function() {
+        this.onerror = null;
+        this.src = getFallbackUrl(p.name);
+      };
+
+      modalVariants.innerHTML = p.variants.map(v => `
+        <span class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-emerald-50 text-emeraldDark border border-emerald-200">
+          ${escapeHtml(v)}
+        </span>
+      `).join('');
+
+      detailModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      detailModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateFilterUI(category) {
+      filterButtons.forEach(btn => {
+        if (btn.getAttribute('data-category') === category) {
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-emeraldDark text-white ring-2 ring-goldBrand shadow-sm';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white text-gray-700 hover:bg-emerald-50 border border-gray-200';
+        }
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-category');
+        updateFilterUI(activeCategory);
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProducts();
+    });
+
+    resetFilterBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      activeCategory = 'Semua';
+      updateFilterUI('Semua');
+      renderProducts();
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalDoneBtn.addEventListener('click', closeModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) closeModal();
+    });
+
+    // Initial render
+    renderProducts();
+  </script>
+</body>
+</html>
